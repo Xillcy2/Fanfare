@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <TargetFramework>net11.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Nullable>enable</Nullable>
+  <Game>$(LOCALAPPDATA)\Meitou\versions\0.27.1-nightly.20261211.2</Game>
+  <DefaultItemExcludes>$(DefaultItemExcludes);Check/**;dist/**</DefaultItemExcludes>
+</PropertyGroup>
+<ItemGroup>
+  <Reference Include="$(Game)\Meitou.*.dll;$(Game)\MeitouClient.dll;$(Game)\0Harmony.dll" Private="false"/>
+  <InternalsVisibleTo Include="Check"/>
+</ItemGroup>
+<Target Name="Package" AfterTargets="Build">
+  <Copy SourceFiles="$(TargetPath);Fanfare.mod;meitou.json;README.txt" DestinationFolder="dist\Fanfare"/>
+</Target>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings>
+<Game>$(LOCALAPPDATA)\Meitou\versions\0.27.1-nightly.20261211.2</Game>
+<Mods>$(KENSHI_PATH)\mods</Mods>
+</PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="..\Fanfare.csproj"/>
+<Reference Include="$(Game)\Meitou.*.dll;$(Game)\MeitouClient.dll;$(Game)\0Harmony.dll;$(Mods)\QuestLog\QuestLog.dll;$(Mods)\GuildQuests\GuildQuests.dll;$(Mods)\ProvingGroundsMeitou\ProvingGrounds*.dll"/>
+</ItemGroup></Project>
